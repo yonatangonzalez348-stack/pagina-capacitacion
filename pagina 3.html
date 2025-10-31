@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empresa de Capacitación en Gestión Empresarial</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #4CAF50;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+        }
+        nav {
+            background-color: #444;
+            overflow: hidden;
+        }
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        nav .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+        nav .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #444;
+            min-width: 160px;
+            z-index: 1;
+        }
+        nav .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        nav .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        nav .dropdown-content a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .container {
+            padding: 20px;
+        }
+        .courses, .contact {
+            margin-top: 30px;
+        }
+        .courses ul, .contact ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .courses li, .contact li {
+            margin-bottom: 10px;
+        }
+        .image-placeholder {
+            margin: 20px 0;
+            text-align: center;
+            background-color: #fff;
+            padding: 20px;
+            color: #333;
+            border: 1px dashed #ddd;
+        }
+        .image-placeholder img {
+            max-width: 80%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 40px;
+        }
+
+        /* Estilos del modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #000;
+            color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        input[type=text], input[type=password], input[type=email] {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            display: block;
+            border: none;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Diseño responsivo */
+        @media screen and (max-width: 768px) {
+            nav a {
+                display: block;
+                text-align: left;
+                padding: 10px;
+                border-bottom: 1px solid #555;
+            }
+            .image-placeholder img {
+                max-width: 100%;
+                height: auto;
+            }
+            .modal-content {
+                width: 90%;
+                max-width: 400px;
+            }
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Capacitación en Gestión Empresarial</h1>
+</header>
+
+<nav>
+    <a href="#home">Inicio</a>
+    <div class="dropdown">
+        <a href="javascript:void(0)">Nosotros</a>
+        <div class="dropdown-content">
+            <a href="javascript:void(0)" onclick="openModal('aboutModal')">Ver información</a>
+        </div>
+    </div>
+    <div class="dropdown">
+        <a href="javascript:void(0)">Cursos</a>
+        <div class="dropdown-content">
+            <a href="javascript:void(0)" onclick="openModal('coursesModal')">Ver información</a>
+        </div>
+    </div>
+    <a href="mailto:contacto@empresa.com">Contacto</a>
+    <a href="javascript:void(0)" onclick="openModal('loginModal')">Iniciar sesión</a>
+    <a href="javascript:void(0)" onclick="openModal('registerModal')">Registrarse</a>
+</nav>
+
+<div class="container">
+   <section id="home">
+    <h2>Bienvenidos a nuestra empresa de capacitación</h2>
+    <p>En nuestra empresa nos especializamos en ofrecer cursos de capacitación enfocados en la gestión empresarial para ayudar a tu empresa a crecer, mejorar la productividad y optimizar sus procesos.</p>
+    <div class="image-placeholder">
+        <img src="capacitacion.jpg" alt="Imagen representativa de la capacitación">
+    </div>
+</section>
+
+<section id="courses" class="courses">
+    <h2>Cursos que ofrecemos</h2>
+    <ul>
+        <li><strong>Gestión de Proyectos:</strong> Aprende a planificar, ejecutar y controlar proyectos con éxito.</li>
+        <li><strong>Desarrollo de Liderazgo:</strong> Capacitación para mejorar tus habilidades de liderazgo en equipos de trabajo.</li>
+        <li><strong>Administración Financiera:</strong> Curso práctico sobre cómo gestionar las finanzas de tu empresa.</li>
+        <li><strong>Marketing Estratégico:</strong> Estrategias de marketing digital y tradicional para aumentar tus ventas.</li>
+        <li><strong>Gestión de Recursos Humanos:</strong> Técnicas para mejorar la contratación y el manejo de personal.</li>
+    </ul>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contacto</h2>
+    <ul>
+        <li><strong>Email:</strong> capacitacionenlinea@gmail.com</li>
+        <li><strong>Teléfono:</strong> +52 55678905764</li>
+        <li><strong>Dirección:</strong> Calle Londres 123, Ciudad de México, México</li>
+    </ul>
+</section>
+</div>
+
+<!-- Modal Nosotros -->
+<div id="aboutModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('aboutModal')">&times;</span>
+        <h2>Nosotros</h2>
+        <p>Somos una empresa dedicada a ofrecer formación de alta calidad en la gestión empresarial. Nuestros cursos están diseñados para mejorar las competencias de los profesionales en áreas clave como finanzas, marketing, liderazgo y recursos humanos.</p>
+    </div>
+</div>
+
+<!-- Modal Cursos -->
+<div id="coursesModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('coursesModal')">&times;</span>
+        <h2>Cursos</h2>
+        <p>Ofrecemos una variedad de cursos que cubren los aspectos más importantes de la gestión empresarial.</p>
+    </div>
+</div>
+
+<!-- Modal Login -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('loginModal')">&times;</span>
+        <h2>Iniciar sesión</h2>
+        <form id="loginForm">
+            <label>Correo electrónico:</label>
+            <input type="email" id="loginEmail" required>
+            <label>Contraseña:</label>
+            <input type="password" id="loginPassword" required>
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Registro -->
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('registerModal')">&times;</span>
+        <h2>Crear cuenta</h2>
+        <form id="registerForm">
+            <label>Nombre completo:</label>
+            <input type="text" id="registerName" required>
+            <label>Correo electrónico:</label>
+            <input type="email" id="registerEmail" required>
+            <label>Contraseña:</label>
+            <input type="password" id="registerPassword" required>
+            <button type="submit">Registrarse</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 Capacitación en Gestión Empresarial | Todos los derechos reservados</p>
+</footer>
+
+<script>
+    // Abrir y cerrar modales
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = "block";
+    }
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+    }
+    window.onclick = function(event) {
+        if (event.target.classList.contains("modal")) {
+            event.target.style.display = "none";
+        }
+    }
+
+    // Ejemplo de registro e inicio de sesión (localStorage)
+    document.getElementById("registerForm").onsubmit = function(e) {
+        e.preventDefault();
+        const name = document.getElementById("registerName").value;
+        const email = document.getElementById("registerEmail").value;
+        const pass = document.getElementById("registerPassword").value;
+        localStorage.setItem("user", JSON.stringify({ name, email, pass }));
+        alert("Registro exitoso. Ahora puedes iniciar sesión.");
+        closeModal('registerModal');
+    }
+
+    document.getElementById("loginForm").onsubmit = function(e) {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value;
+        const pass = document.getElementById("loginPassword").value;
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (user && user.email === email && user.pass === pass) {
+            alert(`Bienvenido, ${user.name}`);
+            closeModal('loginModal');
+        } else {
+            alert("Correo o contraseña incorrectos.");
+        }
+    }
+</script>
+
+</body>
+</html>
